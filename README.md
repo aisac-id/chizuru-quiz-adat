@@ -43,3 +43,52 @@ Bagian dari suite **CHIZURU GAMES** (4 game, 100 kostum) — video promo suite a
 Atribusi lengkap, disclaimer ID/EN, dan kanal takedown: lihat [NOTICE](NOTICE).
 
 Fan-made · gratis · non-komersial · tidak berafiliasi dengan Reiji Miyajima/Kodansha.
+
+---
+
+<!-- GRAPHIFY:START -->
+## Architecture & Code Graph (Graphify)
+
+> **For AI Agents & Engineers:** Start here before grepping the repository. Read [`docs/architecture/GRAPH_REPORT.md`](docs/architecture/GRAPH_REPORT.md) or query [`graphify-out/graph.json`](graphify-out/graph.json) to trace dependencies and blast radius with minimal context tokens.
+
+| Metric | Value |
+|---|---|
+| **Code Files Indexed** | 11 files (~423 LoC, avg 38 LoC/file) |
+| **AST Knowledge Graph** | 89 nodes · 91 edges · 12 communities |
+| **Import Cycles** | 0 |
+| **Graph Snapshot Commit** | `86e56dd` (2026-12-21) |
+
+### Layer Breakdown
+| Layer | Files | LoC |
+|---|---:|---:|
+| **App / Root** | 7 | 192 |
+| **Scripts / CLI** | 3 | 177 |
+| **Tests** | 1 | 54 |
+
+### Top God Nodes (Highest Blast Radius)
+| Symbol | File | Connections |
+|---|---|---:|
+| `lint.mjs` | `scripts/lint.mjs` | 12 |
+| `check-hardcode.mjs` | `scripts/check-hardcode.mjs` | 11 |
+| `HARNESS — chizuru-quiz-adat` | `HARNESS.md` | 9 |
+| `serve.mjs` | `scripts/serve.mjs` | 9 |
+| `package.json` | `package.json` | 8 |
+| `ci.yml` | `github/workflows/ci.yml` | 7 |
+| `steps` | `github/workflows/ci.yml` | 6 |
+| `with` | `github/workflows/ci.yml` | 6 |
+
+### Artifacts & Quick Agent Commands
+- **Human & Agent Report:** [`docs/architecture/GRAPH_REPORT.md`](docs/architecture/GRAPH_REPORT.md)
+- **Interactive Offline Graph (HTML):** [`docs/architecture/code_graph_report.html`](docs/architecture/code_graph_report.html)
+- **Queryable Graph JSON:** [`graphify-out/graph.json`](graphify-out/graph.json)
+
+```bash
+# Refresh AST graph locally (zero LLM cost)
+graphify update . --force
+
+# Query connections / blast radius without full-repo grep
+graphify explain "<SymbolName>" --graph graphify-out/graph.json
+graphify affected "<SymbolName>" --graph graphify-out/graph.json
+graphify path "<FromNode>" "<ToNode>" --graph graphify-out/graph.json
+```
+<!-- GRAPHIFY:END -->
