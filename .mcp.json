@@ -1,0 +1,6 @@
+{
+  "mcpServers": {
+    "chizuru-quiz-adat": { "command": "node", "args": ["mcp/user.mjs"] },
+    "chizuru-quiz-adat-admin": { "command": "node", "args": ["mcp/admin.mjs"] }
+  }
+}

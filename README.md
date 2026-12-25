@@ -92,3 +92,7 @@ graphify affected "<SymbolName>" --graph graphify-out/graph.json
 graphify path "<FromNode>" "<ToNode>" --graph graphify-out/graph.json
 ```
 <!-- GRAPHIFY:END -->
+
+## MCP (Claude dan aplikasi AI lain)
+
+Folder `mcp/` berisi dua server MCP lokal: `chizuru-quiz-adat` untuk membaca isi proyek, dan `chizuru-quiz-adat-admin` untuk memeriksa dan mengubahnya. Cara menyambungkannya ada di [`mcp/README.md`](mcp/README.md).

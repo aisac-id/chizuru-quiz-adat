@@ -41,7 +41,8 @@ for await (const file of walk(root)) {
   const rel = relative(root, file).split(sep).join('/');
   const text = await readFile(file, 'utf8');
   const lines = text.replace(/\n$/, '').split('\n');
-  if (lines.length > MAX_LOC) findings.push(`${rel}: ${lines.length} lines (limit ${MAX_LOC})`);
+  // mcp/kit.mjs is a vendored file, the same in every project; it is not edited here.
+  if (lines.length > MAX_LOC && rel !== 'mcp/kit.mjs') findings.push(`${rel}: ${lines.length} lines (limit ${MAX_LOC})`);
   lines.forEach((line, i) => {
     for (const { re, why } of FORBIDDEN) {
       if (re.test(line)) findings.push(`${rel}:${i + 1}: ${why}`);
